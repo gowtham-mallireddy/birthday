@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Padma 💖</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  background: linear-gradient(135deg, #FFB6D9, #FFE6ED);
+  text-align: center;
+  overflow-x: hidden;
+}
+
+h1 {
+  margin-top: 30px;
+  font-size: 45px;
+  color: white;
+  text-shadow: 0 0 10px #ff1493;
+}
+
+.subtitle {
+  color: #ff4d94;
+  font-size: 20px;
+  margin-top: 10px;
+}
+
+button {
+  margin-top: 20px;
+  padding: 12px 25px;
+  border: none;
+  border-radius: 30px;
+  background: white;
+  color: #ff1493;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #ff1493;
+  color: white;
+}
+
+.gallery {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 15px;
+  margin-top: 30px;
+  padding: 10px;
+}
+
+.gallery img {
+  width: 250px;
+  height: 320px;
+  object-fit: cover;
+  border-radius: 15px;
+  border: 4px solid white;
+  box-shadow: 0 10px 25px rgba(255, 20, 147, 0.3);
+  transition: 0.3s;
+}
+
+.gallery img:hover {
+  transform: scale(1.05);
+}
+
+.message {
+  margin: 40px auto;
+  max-width: 700px;
+  background: rgba(255,255,255,0.6);
+  padding: 25px;
+  border-radius: 20px;
+  font-size: 18px;
+  color: #d63384;
+}
+
+footer {
+  margin: 30px;
+  color: gray;
+}
+
+/* floating hearts */
+.hearts {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.heart {
+  position: absolute;
+  font-size: 25px;
+  animation: float 5s linear infinite;
+}
+
+@keyframes float {
+  0% { transform: translateY(100vh); opacity: 0; }
+  50% { opacity: 1; }
+  100% { transform: translateY(-10vh); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="hearts"></div>
+
+<h1>Happy Birthday Padma 💖</h1>
+<p class="subtitle">From Gowtham 🫶</p>
+
+<button onclick="playMusic()">Play / Pause Music 🎵</button>
+
+<audio id="music" loop>
+  <source src="music/music.mp3" type="audio/mpeg">
+</audio>
+
+<div class="gallery">
+  <img src="images/1000131400.jpg">
+  <img src="images/1000131401.jpg">
+  <img src="images/1000131402.jpg">
+  <img src="images/1000131403.jpg">
+  <img src="images/1000131404.jpg">
+  <img src="images/1000131405.jpg">
+  <img src="images/1000131406.jpg">
+</div>
+
+<div class="message">
+  <p>
+    Happy birthday to you my little baby girl 💖<br><br>
+    Na bujimunda, na mudhula pellamah, na chitti shrimati 💞<br><br>
+    Every year we grow together 🥺❤️<br><br>
+    I love you so much 💖💍<br><br>
+    Stay always with me 🫶
+  </p>
+</div>
+
+<footer>
+Made with endless love by Gowtham 💖
+</footer>
+
+<script>
+function playMusic(){
+  const music = document.getElementById("music");
+  if (music.paused) {
+    music.play();
+  } else {
+    music.pause();
+  }
+}
+
+// floating hearts
+function createHeart(){
+  const heart = document.createElement("div");
+  heart.classList.add("heart");
+  heart.innerHTML = "💖";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.animationDuration = (Math.random() * 3 + 3) + "s";
+
+  document.querySelector(".hearts").appendChild(heart);
+
+  setTimeout(() => {
+    heart.remove();
+  }, 6000);
+}
+
+setInterval(createHeart, 300);
+</script>
+
+</body>
+</html>
